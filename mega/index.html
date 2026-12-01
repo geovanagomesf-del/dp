@@ -83,6 +83,27 @@ select{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radiu
 .prize svg{flex:none}
 @media (prefers-reduced-motion:reduce){.big.spin{animation:none}}
 @media(max-width:600px){.board{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.bets{display:grid;gap:10px;position:relative}
+.bet{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:10px;align-items:center}
+.bet label{font-weight:600}
+.bet input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid #d6c1de;background:#fff;color:var(--ink);width:100%}
+.bet input:focus-visible{outline:3px solid var(--gold2);outline-offset:1px}
+.ok{font-size:13px;font-weight:600;white-space:nowrap}
+.ok.y{color:#2f7a4a}.ok.n{color:#a0405a}
+.rank{margin-top:22px;position:relative;text-align:left}
+.rank h3{font-family:'Dancing Script',cursive;font-size:34px;margin:0 0 8px;color:#4a1d6e;text-align:center}
+.rk{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 64px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.rk b{font-weight:600}
+.mini{display:flex;gap:6px;flex-wrap:wrap}
+.mini i{font-style:normal;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;border:1.5px solid var(--line);background:#fff}
+.mini i.h{background:radial-gradient(circle at 32% 28%,#fff1c9 0,#e1b25a 40%,#a8741f 100%);border-color:var(--gold);color:#2e0f45}
+.rk .sc{text-align:right;font-weight:700;color:var(--plum)}
+.winner{display:none;margin:16px 0 0;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--plum),var(--deep));color:#fff;font-weight:600;text-align:center;position:relative}
+.winner.show{display:block}
+.winner em{font-family:'Dancing Script',cursive;font-style:normal;font-size:44px;display:block;line-height:1.1;color:var(--gold2)}
+.copybox{margin-top:16px;position:relative;text-align:center}
+.copybox code{display:block;background:#f3e6f7;padding:12px;border-radius:12px;font-family:Poppins,sans-serif;font-weight:600;user-select:all;overflow-wrap:anywhere}
+@media(max-width:600px){.bet{grid-template-columns:minmax(0,1fr) auto}.bet input{grid-column:1/-1;grid-row:2}.rk{grid-template-columns:minmax(0,1fr) 48px}.rk .mini{grid-column:1/-1;grid-row:2}}
 </style>
 </head>
 <body>
@@ -92,25 +113,33 @@ select{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radiu
   <p class="sub">Reunião de dezembro <span>◆</span> Employer Service</p>
   <div class="prize"><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 18h30v26a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="#5b2a86"/><path d="M44 24h5a7 7 0 0 1 0 14h-5" fill="none" stroke="#5b2a86" stroke-width="5"/><path d="M22 12c0-4 4-4 4-8M30 12c0-4 4-4 4-8" stroke="#c08a2e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M29 30l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" fill="#e9c27a"/></svg>Prêmio: uma caneca para quem acertar os 6 números primeiro!</div>
   <div class="tabs" role="tablist">
-    <button id="tCard" class="on" role="tab">Meu bilhete</button>
-    <button id="tCall" role="tab">Sorteio (apresentadora)</button>
+    <button id="t1" class="on" role="tab">Fazer meu jogo</button>
+    <button id="t2" role="tab">Apostas (Geovana)</button>
+    <button id="t3" role="tab">Sorteio</button>
   </div>
 
-  <section id="vCard">
+  <section id="v1">
     <div class="row">
       <label for="who">Quem é você?</label>
       <select id="who"><option value="">Escolha seu nome</option></select>
     </div>
     <div class="card" id="cardBox"></div>
     <ul class="rules">
-      <li>Escolha 6 números de 1 a 30 e confirme o seu bilhete. Depois de confirmado, ele não muda.</li>
-      <li>Tire um print do bilhete e mande no chat da reunião antes do sorteio.</li>
-      <li>Durante o sorteio, toque nos números que saírem para conferir os acertos.</li>
-      <li>Quem acertar os 6 números primeiro grita <b>MEGA!</b> e leva a caneca.</li>
+      <li>Escolha 6 números de 1 a 30 (ou toque em Surpresinha).</li>
+      <li>Toque em <b>Copiar meus números</b> e mande para a Geovana no chat até o dia 08/12.</li>
+      <li>O sorteio acontece ao vivo na reunião. Quem acertar os 6 primeiro leva a caneca!</li>
     </ul>
   </section>
 
-  <section id="vCall" hidden>
+  <section id="v2" hidden>
+    <div class="card">
+      <div class="cardhead"><div><small>Cadastro das apostas</small><b>Apostas do time</b></div><span class="count" id="betCount"></span></div>
+      <p class="count" style="margin:0 0 14px;position:relative">Cole a mensagem que a pessoa mandou ou digite os 6 números separados por espaço. Fica salvo neste navegador.</p>
+      <div class="bets" id="bets"></div>
+    </div>
+  </section>
+
+  <section id="v3" hidden>
     <div class="card call">
       <div class="num" id="cNum">Pronta para o sorteio?</div>
       <div class="big" id="big">?</div>
@@ -119,9 +148,11 @@ select{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radiu
         <button id="undo" class="ghost">Desfazer último</button>
         <button id="restart" class="ghost">Recomeçar</button>
       </div>
+      <div class="winner" id="winner"></div>
       <div class="board" id="board"></div>
+      <div class="rank"><h3>Quem está mais perto da caneca</h3><div id="rank"></div></div>
     </div>
-    <p class="note">Sorteie um número por vez e dê um tempinho para o time conferir. Antes de entregar a caneca, confira o bilhete enviado no chat.</p>
+    <p class="note">Os acertos são conferidos automaticamente com as apostas cadastradas.</p>
   </section>
   <p class="foot">Boas festas, time! ♡</p>
 </div>
@@ -132,43 +163,42 @@ const MAX=30, PICK=6;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const pad=n=>String(n).padStart(2,"0");
 $("who").innerHTML+=P.map(p=>`<option>${esc(p)}</option>`).join("");
-let st={picks:[],locked:false,seen:[]};
-const key=()=>"mega:"+$("who").value;
-function save(){store.set(key(),st)}
+let picks=[];
+function msg(){return `Mega da Virada · ${$("who").value}: ${picks.slice().sort((a,b)=>a-b).map(pad).join(" ")}`}
 function render(){
   const n=$("who").value;
   if(!n){$("cardBox").innerHTML='<p class="empty"><b>Seu bilhete está embrulhado</b>Escolha seu nome para abrir.</p>';return}
-  const nums=Array.from({length:MAX},(_,i)=>i+1);
-  if(!st.locked){
-    $("cardBox").innerHTML=`<div class="cardhead"><div><small>Bilhete de</small><b>${esc(n)}</b></div><span class="count">${st.picks.length} de ${PICK} números</span></div>
-    <div class="vol">${nums.map(x=>`<button class="n${st.picks.includes(x)?" pk":""}" data-n="${x}" aria-pressed="${st.picks.includes(x)}">${x}</button>`).join("")}</div>
-    <div class="row" style="justify-content:center;margin:18px 0 0;position:relative">
-      <button class="primary" id="lock" ${st.picks.length===PICK?"":"disabled style=\"opacity:.5\""}>Confirmar bilhete</button>
-      <button class="ghost" id="rand">Surpresinha</button>
-    </div>`;
-    return;
-  }
-  const sorted=st.picks.slice().sort((a,b)=>a-b);
-  const hits=sorted.filter(x=>st.seen.includes(x)).length;
-  $("cardBox").innerHTML=`<div class="cardhead"><div><small>Bilhete confirmado de</small><b>${esc(n)}</b></div><span class="count">Mande um print no chat!</span></div>
-  <div class="ticket">${sorted.map(x=>`<div class="ball${st.seen.includes(x)?" hit":""}">${x}</div>`).join("")}</div>
-  <div class="hits"><b>${hits} de ${PICK}</b>${hits===PICK?"MEGA! Grita no microfone que a caneca é sua!":"acertos até agora"}</div>
-  <p class="count" style="text-align:center;margin:18px 0 8px;position:relative">Toque nos números que forem sorteados:</p>
-  <div class="vol">${nums.map(x=>`<button class="n${st.seen.includes(x)?(st.picks.includes(x)?" hit":" pk"):""}" data-s="${x}" aria-pressed="${st.seen.includes(x)}">${x}</button>`).join("")}</div>`;
+  const full=picks.length===PICK;
+  $("cardBox").innerHTML=`<div class="cardhead"><div><small>Bilhete de</small><b>${esc(n)}</b></div><span class="count">${picks.length} de ${PICK} números</span></div>
+  <div class="vol">${Array.from({length:MAX},(_,i)=>i+1).map(x=>`<button class="n${picks.includes(x)?" pk":""}" data-n="${x}" aria-pressed="${picks.includes(x)}">${x}</button>`).join("")}</div>
+  <div class="row" style="justify-content:center;margin:18px 0 0;position:relative">
+    <button class="primary" id="copy" ${full?"":'disabled style="opacity:.5"'}>Copiar meus números</button>
+    <button class="ghost" id="rand">Surpresinha</button>
+  </div>
+  ${full?`<div class="copybox"><code>${esc(msg())}</code><p class="count" id="cpMsg">Copie e mande para a Geovana no chat até 08/12.</p></div>`:""}`;
 }
-function load(){st=($("who").value&&store.get(key()))||{picks:[],locked:false,seen:[]};render()}
-$("who").addEventListener("change",()=>{store.set("mega:who",$("who").value);load()});
-$("cardBox").addEventListener("click",e=>{
+function loadMine(){picks=($("who").value&&store.get("mega:mine:"+$("who").value))||[];render()}
+$("who").addEventListener("change",()=>{store.set("mega:who",$("who").value);loadMine()});
+$("cardBox").addEventListener("click",async e=>{
   const b=e.target.closest("button");if(!b)return;
-  if(b.id==="lock"){if(st.picks.length===PICK){st.locked=true;save();render()}return}
-  if(b.id==="rand"){const a=Array.from({length:MAX},(_,i)=>i+1);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}st.picks=a.slice(0,PICK);save();render();return}
-  if(b.dataset.n&&!st.locked){const x=+b.dataset.n;st.picks=st.picks.includes(x)?st.picks.filter(y=>y!==x):(st.picks.length<PICK?[...st.picks,x]:st.picks);save();render();return}
-  if(b.dataset.s&&st.locked){const x=+b.dataset.s;st.seen=st.seen.includes(x)?st.seen.filter(y=>y!==x):[...st.seen,x];save();render()}
+  if(b.id==="copy"){try{await navigator.clipboard.writeText(msg());$("cpMsg").textContent="Copiado! Agora é só colar no chat da Geovana."}catch(err){$("cpMsg").textContent="Não deu para copiar automaticamente: selecione o texto acima e copie."}return}
+  if(b.id==="rand"){const a=Array.from({length:MAX},(_,i)=>i+1);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}picks=a.slice(0,PICK)}
+  else if(b.dataset.n){const x=+b.dataset.n;picks=picks.includes(x)?picks.filter(y=>y!==x):(picks.length<PICK?[...picks,x]:picks)}
+  else return;
+  store.set("mega:mine:"+$("who").value,picks);render();
 });
-const lw=store.get("mega:who");if(lw&&P.includes(lw))$("who").value=lw;load();
-function tab(c){$("vCard").hidden=!c;$("vCall").hidden=c;$("tCard").classList.toggle("on",c);$("tCall").classList.toggle("on",!c)}
-$("tCard").addEventListener("click",()=>tab(true));$("tCall").addEventListener("click",()=>tab(false));
+const lw=store.get("mega:who");if(lw&&P.includes(lw))$("who").value=lw;loadMine();
+
+let bets=store.get("mega:bets")||{};
+function parse(s){s=String(s);const part=s.includes(":")?s.split(":").pop():s;const nums=(part.match(/\d+/g)||[]).map(Number).filter(n=>n>=1&&n<=MAX);return [...new Set(nums)]}
+function status(arr){return arr.length===PICK?'<span class="ok y">✓ ok</span>':`<span class="ok n">${arr.length}/${PICK}</span>`}
+function count(){const n=P.filter(p=>parse(bets[p]||"").length===PICK).length;$("betCount").textContent=`${n} de ${P.length} apostas completas`}
+$("bets").innerHTML=P.map((p,i)=>{const raw=bets[p]||"";return `<div class="bet"><label for="b${i}">${esc(p)}</label><input id="b${i}" data-p="${esc(p)}" value="${esc(raw)}" placeholder="ex.: 03 07 12 18 25 30" inputmode="numeric"><span id="s${i}">${raw?status(parse(raw)):""}</span></div>`}).join("");
+count();
+$("bets").addEventListener("input",e=>{const i=e.target;if(!i.dataset.p)return;bets[i.dataset.p]=i.value;store.set("mega:bets",bets);$("s"+i.id.slice(1)).innerHTML=i.value?status(parse(i.value)):"";count()});
+
 let drawn=store.get("mega:drawn")||[];
 function board(){
   $("board").innerHTML=Array.from({length:MAX},(_,i)=>i+1).map(x=>`<span class="${drawn.includes(x)?"on":""}">${x}</span>`).join("");
@@ -176,16 +206,19 @@ function board(){
   $("big").textContent=last??"?";
   $("cNum").textContent=drawn.length?`${drawn.length}º número sorteado`:"Pronta para o sorteio?";
   store.set("mega:drawn",drawn);
+  const rows=P.map(p=>{const arr=parse(bets[p]||"").slice(0,PICK).sort((a,b)=>a-b);return {p,arr,h:arr.filter(x=>drawn.includes(x)).length}}).filter(r=>r.arr.length);
+  rows.sort((a,b)=>b.h-a.h||a.p.localeCompare(b.p));
+  $("rank").innerHTML=rows.length?rows.map(r=>`<div class="rk"><b>${esc(r.p)}</b><div class="mini">${r.arr.map(x=>`<i class="${drawn.includes(x)?"h":""}">${pad(x)}</i>`).join("")}</div><div class="sc">${r.h}/${PICK}</div></div>`).join(""):'<p class="count" style="text-align:center">Cadastre as apostas na aba Apostas para ver os acertos aqui.</p>';
+  let first=null;
+  for(let k=1;k<=drawn.length&&!first;k++){const d=drawn.slice(0,k);const w=rows.filter(r=>r.arr.length===PICK&&r.arr.every(x=>d.includes(x)));if(w.length)first=w}
+  $("winner").className="winner"+(first?" show":"");
+  $("winner").innerHTML=first?`<em>Temos ganhador${first.length>1?"es":""}!</em>${first.map(r=>esc(r.p)).join(" e ")} acertou os 6 números e leva a caneca!`:"";
 }
-$("draw").addEventListener("click",()=>{
-  const left=Array.from({length:MAX},(_,i)=>i+1).filter(x=>!drawn.includes(x));
-  if(!left.length)return;
-  drawn.push(left[Math.floor(Math.random()*left.length)]);
-  const g=$("big");g.classList.remove("spin");void g.offsetWidth;g.classList.add("spin");
-  board();
-});
+$("draw").addEventListener("click",()=>{const left=Array.from({length:MAX},(_,i)=>i+1).filter(x=>!drawn.includes(x));if(!left.length)return;drawn.push(left[Math.floor(Math.random()*left.length)]);const g=$("big");g.classList.remove("spin");void g.offsetWidth;g.classList.add("spin");board()});
 $("undo").addEventListener("click",()=>{drawn.pop();board()});
 $("restart").addEventListener("click",()=>{drawn=[];board()});
+function tab(k){[1,2,3].forEach(i=>{$("v"+i).hidden=i!==k;$("t"+i).classList.toggle("on",i===k)});if(k===3)board()}
+[1,2,3].forEach(i=>$("t"+i).addEventListener("click",()=>tab(i)));
 board();
 }
 </script>
